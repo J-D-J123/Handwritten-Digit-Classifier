@@ -60,9 +60,47 @@ int main() {
 
     double learning_rate = 0.001; 
 
+    int total_number_of_pngs = 60000; 
+    int size_per_batch = 312; 
+
+    png * ones = malloc(sizeof(png) * ); 
+    png * twos = malloc(sizeof(png) * );
+    png * threes = malloc(sizeof(png) * );
+    png * fours = malloc(sizeof(png) * ); 
+    png * fives = malloc(sizeof(png) * ); 
+    png * sixes = malloc(sizeof(png) * );
+    png * sevens = malloc(sizeof(png) * );
+    png * eights = malloc(sizeof(png) * );  
+
     Network network = setup_network(neurons_per_layer, number_of_layers);
 
+
+    // make 312 pngs for batch and store pngs into them ... 
+    // so via each [png] element need to extract input png details 
+    // via png.h header file get_png_info && pixels_in_png_to_array    
+    while (0 < total_number_of_pngs) {
+
+        // i.e. 1st iteration through the training network 
+        png * batch = malloc(sizeof(png) * 312); 
+
+        // put elements into the batch array 
+        // grab pngs randomly via [0-9] and store into batch
+        // code here... 
+
+        // then call train_network for each loop 
+        network = train_network(network, batch, 312, learning_rate);
+
+        total_number_of_pngs = 
+
+    }
+    
+
+
     // now train network on batches of input_pngs
+    // makes 192 pngs for input into the network via number_of_pngs
+    png * input_png_batch = malloc(sizeof(png) * 192);
+
+
     network = train_network(network, input_png_batch, number_of_pngs, learning_rate); 
 
     return 0;     

@@ -1,14 +1,27 @@
 from torchvision import datasets
-from PIL import Image
-import os
+from pathlib import Path
 
-mnist = datasets.MNIST(
-    root="mnist_data",
-    train=True,
-    download=True
-)
 
-os.makedirs("png_images", exist_ok=True)
+def main():
+    # Keep downloads and images next to this script, regardless of where it runs.
+    base_dir = Path(__file__).resolve().parent
 
-for i, (img, label) in enumerate(mnist):
-    img.save(f"png_images/{label}_{i}.png")
+    for split, is_training in (("training", True), ("testing", False)):
+        mnist = datasets.MNIST(
+            root=str(base_dir / "mnist_data"),
+            train=is_training,
+            download=True,
+        )
+
+        output_dir = base_dir / "png_images" / split
+        for digit in range(10):
+            (output_dir / str(digit)).mkdir(parents=True, exist_ok=True)
+
+        for i, (img, label) in enumerate(mnist):
+            img.save(output_dir / str(label) / f"{label}_{i}.png")
+
+        print(f"Saved {len(mnist)} {split} images to {output_dir}")
+
+
+if __name__ == "__main__":
+    main()

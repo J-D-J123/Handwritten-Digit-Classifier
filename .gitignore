@@ -2,6 +2,7 @@
 /AI/mnist_data/
 /AI/png_images/
 /tests/
+/venv/
 
 # Compiler/build output
 /src/load_images
